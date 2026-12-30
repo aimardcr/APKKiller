@@ -1,95 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:padding="10dp">
+    android:background="@color/app_bg"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/signature1"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Signature (GET_SIGNATURES): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <TextView
-        android:id="@+id/signature2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Signature (GET_SIGNING_CERTIFICATES): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="APK INSPECTOR"
+            android:textColor="@color/accent"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.14" />
 
-    <TextView
-        android:id="@+id/apkPath1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="APK Path (getPackageInfo): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Application details"
+            android:textColor="@color/text_primary"
+            android:textSize="27sp"
+            android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/apkPath2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="APK Path (getApplicationInfo): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="A local overview of this app's package, signing certificate and APK file."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/apkPath3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="APK Path (getPackageCodePath): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <TextView
-        android:id="@+id/apkPath4"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="APK Path (getPackageResourcePath): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SIGNING CERTIFICATE"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/signature1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Legacy API digest"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/signature2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Current API digest"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/apkcrc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="APK CRC: "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-    <TextView
-        android:id="@+id/apkinstaller1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Installer (getInstallerPackageName): "
-        android:textSize="12sp" />
-    <Space
-        android:layout_width="wrap_content"
-        android:layout_height="5dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="APK FILE"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/apkPath1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Package source path"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/apkPath2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Application source path"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/apkPath3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Package code path"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/apkPath4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Package resource path"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/apkcrc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/value_bg"
+                android:padding="12dp"
+                android:text="APK CRC-32: calculating…"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textIsSelectable="true" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/apkinstaller2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Installer (getInstallSourceInfo): "
-        android:textSize="12sp" />
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="INSTALL SOURCE"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/apkinstaller1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Installer package"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+            <TextView
+                android:id="@+id/apkinstaller2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Install source details"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="Values are read locally from Android PackageManager."
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
